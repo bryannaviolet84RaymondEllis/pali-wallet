@@ -2,7 +2,7 @@ import React, { Component, useEffect, useState, useCallback } from "react";
 import logo from "./assets/images/logosys.svg";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'react-dropzone-uploader/dist/styles.css'
-import FormCrtSpt from './FormCrtSpt'
+import FormCreateSPT from './FormCreateSPT'
 
 const CreateSPT = () => {
   const [preview, setPreview] = useState("");
@@ -134,45 +134,45 @@ const CreateSPT = () => {
 
     return;
   }
+
   const getUploadParams = () => ({
     url: 'https://api.nft.storage/upload',
     headers: {
       "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkaWQ6ZXRocjoweGJiNUM1NzJkYmFlNDQ1MkFDOGFiZWZlMjk3ZTljREIyRmEzRjRlNzIiLCJpc3MiOiJuZnQtc3RvcmFnZSIsImlhdCI6MTYxOTcxMjM0MTgzNCwibmFtZSI6InN5cyJ9.KmVoWH8Sa0FNsPyWrPYEr1zCAdFw8bJwVnmzPsp_fg4"
     }
-  })
-    ;//"Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5ASDASDAXCZg0NTY5MDEiLCJpc3MiOiJuZnQtc3RvcmFnZSIsImlhdCI6MTYxODU5NzczODM5NCwibmFtZSI6ImtleTEifQ.uNeFoDDU_M8uzTNTVQ3uYnxejjVNldno5nFuxzoOWMk"
+  });
+
+  //"Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5ASDASDAXCZg0NTY5MDEiLCJpc3MiOiJuZnQtc3RvcmFnZSIsImlhdCI6MTYxODU5NzczODM5NCwibmFtZSI6ImtleTEifQ.uNeFoDDU_M8uzTNTVQ3uYnxejjVNldno5nFuxzoOWMk"
+
   const handleChangeStatus = ({ meta, file, xhr }, status) => {
     if (xhr?.response) {
-      const { value: { cid } } = JSON.parse(xhr.response)
-      setPreview(`https://ipfs.io/ipfs/${cid}/${file.name}`)
+      const { value: { cid } } = JSON.parse(xhr.response);
 
-      console.log(`CID:${cid}`)
-      console.log('meta: ', meta)
-      console.log('file', file)
+      setPreview(`https://ipfs.io/ipfs/${cid}/${file.name}`);
+
+      console.log(`CID:${cid}`);
+      console.log('meta: ', meta);
+      console.log('file', file);
       console.log(`other information: `, JSON.parse(xhr.response));
-      document.getElementById('out').innerHTML += `${JSON.stringify(
-        `CID:${cid}`
-      )}\n`
 
+      document.getElementById('out').innerHTML += `${JSON.stringify(`CID:${cid}`)}\n`;
     };
   };
 
 
   return (
-
     <div className="app">
-
       {controller ? (
         <div>
-          <nav class="navbar navbar-expand-lg navbar-light  static-top">
-            <div class="container">
-              <a class="navbar-brand" href="https://syscoin.org/">
+          <nav className="navbar navbar-expand-lg navbar-light  static-top">
+            <div className="container">
+              <a className="navbar-brand" href="https://syscoin.org/">
                 <img src={logo} alt="logo" className="header__logo"></img>
               </a>
-              <a class="button" href="/">Home</a>
+              <a className="button" href="/">Home</a>
 
-              <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ml-auto">
+              <div className="collapse navbar-collapse" id="navbarResponsive">
+                <ul className="navbar-nav ml-auto">
                   <button
                     className="button"
                     onClick={canConnect ? handleMessageExtension : undefined}
@@ -187,7 +187,7 @@ const CreateSPT = () => {
 
 
           <div className="form">
-            <FormCrtSpt
+            <FormCreateSPT
               formCallback={handleSendToken}
             />
           </div>
@@ -195,12 +195,10 @@ const CreateSPT = () => {
       ) : (
         <div>
           <p>...</p>
-          <h1>You need to install Syscoin Wallet.</h1>
         </div>
       )}
     </div>
   );
-
 }
 export default CreateSPT;
 

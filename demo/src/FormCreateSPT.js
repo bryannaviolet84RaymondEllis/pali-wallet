@@ -12,7 +12,8 @@ function FormCrtSpt(props) {
           type="text" 
           id="precision" 
           name="precision" 
-          required>
+          //required
+          >
           </input>
 
           <label for="input">Max. Supply:</label>
@@ -21,7 +22,8 @@ function FormCrtSpt(props) {
           type="text" 
           id="maxSupply" 
           name="maxSupply" 
-          required>
+          //required
+          >
           </input>
 
           <label for="input">Description</label>
@@ -30,7 +32,8 @@ function FormCrtSpt(props) {
           type="text" 
           id="description" 
           name="description" 
-          required>
+          //required
+          >
           </input>
 
           <label for="input">Symbol:</label>
@@ -39,7 +42,8 @@ function FormCrtSpt(props) {
           type="text" 
           id="symbol" 
           name="symbol" 
-          required>
+          //required
+          >
           </input>   
 
           <label for="input">Fee:</label>
@@ -48,7 +52,8 @@ function FormCrtSpt(props) {
            type="text" 
            id="fee" 
            name="fee" 
-           required>
+           //required
+           >
             </input>   
             
             <label for="input">Sys address:</label>
@@ -57,7 +62,8 @@ function FormCrtSpt(props) {
             type="text" 
             id="sysAddress" 
             name="sysAddress" 
-            required>
+           // required
+           >
             </input>
               
             <label for="input">RBF:</label>

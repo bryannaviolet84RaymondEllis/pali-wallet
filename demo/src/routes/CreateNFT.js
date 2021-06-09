@@ -1,9 +1,7 @@
-import React from "react";
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "react-dropzone-uploader/dist/styles.css";
-
-import FormCreateToken from "../components/FormCreateToken";
+import React, { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
 
 const CreateNFT = () => {
   const handleCreateNFT = async (

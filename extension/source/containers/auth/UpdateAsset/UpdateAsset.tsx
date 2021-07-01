@@ -10,6 +10,7 @@ import styles from './UpdateAsset.scss';
 import { browser } from 'webextension-polyfill-ts';
 import Switch from "react-switch";
 import { useHistory } from 'react-router-dom';
+import SiteTransaction from '../SiteTransaction';
 
 const UpdateAsset = () => {
   const controller = useController();
@@ -68,7 +69,14 @@ const UpdateAsset = () => {
 
   return (
     <div>
-      <div>
+      <SiteTransaction
+        callbackToSetDataFromWallet={controller.wallet.account.setDataFromWalletToUpdateAsset}
+        messageToSetDataFromWallet="DATA_FROM_WALLET_TO_UPDATE_TOKEN"
+        confirmRoute="/updateAsset/confirm"
+        itemStringToClearData="updateAssetItem"
+        layoutTitle="Update token"
+      />
+      {/* <div>
         <div>
           <Layout title="Update Token" showLogo>
             <form className={styles.wrapper}>
@@ -133,7 +141,7 @@ const UpdateAsset = () => {
             </form>
           </Layout>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
